@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src 'self' blob: mediastream:; img-src 'self' data: blob:; style-src 'self'; worker-src 'self' blob:">
+  <title>Eyetracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Eyetracker</h1>
+    <label class="cam">
+      Kamera
+      <select id="camera" disabled><option>Kameras werden gesucht…</option></select>
+    </label>
+    <span id="fps" class="muted"></span>
+  </header>
+
+  <div id="banner" class="banner info">Starte…</div>
+
+  <main>
+    <section class="preview">
+      <canvas id="preview"></canvas>
+      <div id="previewHint" class="preview-hint"></div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Status</h2>
+        <ul id="checks" class="checks"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Kalibrierung</h2>
+        <p class="muted">Schau jeden Punkt an, bis sein Ring voll ist. Halte den Kopf dabei ruhig. <kbd>Esc</kbd> bricht ab.</p>
+        <button id="calibrate" class="primary" disabled>Kalibrieren</button>
+        <p id="accuracy" class="muted"></p>
+      </div>
+
+      <div class="card">
+        <h2>Tracking</h2>
+        <div id="minimap" class="minimap"><div id="miniDot" class="mini-dot hidden"></div></div>
+        <div class="row">
+          <button id="overlay" disabled>Desktop-Overlay an</button>
+          <button id="testView" disabled>Vollbild-Test</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Fullscreen layer for calibration, validation results and the test view -->
+  <div id="stage" class="stage hidden">
+    <canvas id="stageCanvas"></canvas>
+    <div id="target" class="target hidden"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle id="ring" class="ring" cx="50" cy="50" r="44"/></svg><div class="core"></div></div>
+    <div id="stageMsg" class="stage-msg"></div>
+    <div id="stageWarn" class="stage-warn hidden"></div>
+    <div id="result" class="result hidden">
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <div class="row">
+        <button id="accept" class="primary">Übernehmen</button>
+        <button id="retry">Wiederholen</button>
+        <button id="cancel">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <video id="video" playsinline muted></video>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

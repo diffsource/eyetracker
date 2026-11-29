@@ -1,0 +1,17 @@
+{
+  "name": "eyetracker",
+  "version": "1.0.0",
+  "description": "Webcam eye tracker desktop app",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/gaze.test.mjs test/camera-users.test.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "electron": "^45.5.0"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3"
+  }
+}

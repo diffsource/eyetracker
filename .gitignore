@@ -1,0 +1,4 @@
+node_modules/
+*.lnk
+.venv/
+__pycache__/
